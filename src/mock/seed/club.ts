@@ -1,0 +1,163 @@
+import type { Badge, Level, Mission, PointsTx, Reward, TeamScore } from '../../contract/types';
+import { iso } from './util';
+
+export const LEVELS: Level[] = [
+  { id: 1, title: 'شعله', min: 0, perks: ['دسترسی به تخفیف‌های پایه', 'قرعه‌کشی فصلی'] },
+  { id: 2, title: 'مشعل', min: 5_000, perks: ['تخفیف‌های ویژه', 'اولویت رزرو اقامتگاه', 'وام سریع‌تر'] },
+  { id: 3, title: 'سوخت‌رسان', min: 20_000, perks: ['اقامتگاه با ۲۰٪ تخفیف اضافه', 'پشتیبانی اختصاصی'] },
+  { id: 4, title: 'چاه نفت', min: 50_000, perks: ['دعوت به رویدادهای ویژه', 'هدیه سالانه', 'منتورینگ رایگان'] },
+];
+
+export const MISSIONS: Mission[] = [
+  {
+    id: 'ms-01',
+    title: 'پروفایل خانوادگی را کامل کن',
+    axis: 'admin',
+    kind: 'onboarding',
+    target: 1,
+    progress: 1,
+    reward: 500,
+    deadline: iso(20),
+    done: true,
+    link: '/app/family',
+  },
+  {
+    id: 'ms-02',
+    title: 'یک نوبت پزشک آنلاین بگیر',
+    axis: 'health',
+    kind: 'weekly',
+    target: 1,
+    progress: 0,
+    reward: 300,
+    deadline: iso(6),
+    done: false,
+    link: '/app/health/book',
+  },
+  {
+    id: 'ms-03',
+    title: '۱۰٬۰۰۰ قدم در روز',
+    axis: 'health',
+    kind: 'daily',
+    target: 10_000,
+    progress: 7_420,
+    reward: 60,
+    deadline: iso(0, 23, 59),
+    done: false,
+    link: '/app/health/vitals',
+  },
+  {
+    id: 'ms-04',
+    title: 'در یک گروه محلی عضو شو',
+    axis: 'social',
+    kind: 'onboarding',
+    target: 1,
+    progress: 0,
+    reward: 200,
+    deadline: iso(30),
+    done: false,
+    link: '/app/community',
+  },
+  {
+    id: 'ms-05',
+    title: 'یک درس آموزشی را تمام کن',
+    axis: 'knowledge',
+    kind: 'weekly',
+    target: 1,
+    progress: 0,
+    reward: 250,
+    deadline: iso(5),
+    done: false,
+    link: '/app/learning',
+  },
+  {
+    id: 'ms-06',
+    title: 'فیش حقوقی را بررسی کن',
+    axis: 'admin',
+    kind: 'weekly',
+    target: 1,
+    progress: 0,
+    reward: 120,
+    deadline: iso(14),
+    done: false,
+    link: '/app/finance/payslips',
+  },
+  {
+    id: 'ms-07',
+    title: 'از یک فروشنده همکار خرید کن',
+    axis: 'loyalty',
+    kind: 'weekly',
+    target: 1,
+    progress: 1,
+    reward: 180,
+    deadline: iso(-1),
+    done: true,
+    link: '/app/finance/discounts',
+  },
+  {
+    id: 'ms-08',
+    title: 'تجربه پیشکسوت را بخوان و بازخورد بده',
+    axis: 'social',
+    kind: 'weekly',
+    target: 2,
+    progress: 1,
+    reward: 150,
+    deadline: iso(4),
+    done: false,
+    link: '/app/community/veterans',
+  },
+];
+
+export const BADGES: Badge[] = [
+  { id: 'bd-01', title: 'آغاز راه', icon: 'flame', desc: 'اولین ورود به باشگاه', earnedAt: iso(-120) },
+  { id: 'bd-02', title: 'پدر مهربان', icon: 'heart', desc: 'بیمه خانواده را برای هر چهار عضو فعال کردی', earnedAt: iso(-96) },
+  { id: 'bd-03', title: 'سفرنامه', icon: 'palmtree', desc: 'سه اقامت رفاهی در یک سال', earnedAt: iso(-60) },
+  { id: 'bd-04', title: 'پیگیر', icon: 'search-check', desc: 'پنج خسارت را تا مرحله پرداخت دنبال کردی', earnedAt: iso(-21) },
+  { id: 'bd-05', title: 'دانش‌جو', icon: 'graduation-cap', desc: 'سه دوره آموزشی را کامل کردی', earnedAt: iso(-8) },
+  { id: 'bd-06', title: 'پیشکسوت‌یار', icon: 'hand-heart', desc: 'در کانون پیشکسوتان مشارکت فعال داشتی' },
+  { id: 'bd-07', title: 'سفیر سلامت', icon: 'activity', desc: '۳۰ روز ثبت علائم حیاتی' },
+  { id: 'bd-08', title: 'چاه نفت', icon: 'gem', desc: 'رسیدن به سطح چهارم باشگاه' },
+];
+
+export const POINTS_TXS: PointsTx[] = [
+  { id: 'pt-01', userId: 'u-mehdi', date: iso(0, 11, 25), axis: 'loyalty', points: 186, reason: 'کش‌بک خرید هایپر مهرگان' },
+  { id: 'pt-02', userId: 'u-mehdi', date: iso(-1, 8, 40), axis: 'health', points: 60, reason: 'ماموریت قدم روزانه' },
+  { id: 'pt-03', userId: 'u-mehdi', date: iso(-2, 19, 10), axis: 'social', points: 150, reason: 'مشارکت در گروه همکاران اهواز' },
+  { id: 'pt-04', userId: 'u-mehdi', date: iso(-3, 10, 5), axis: 'knowledge', points: 250, reason: 'اتمام دوره مدیریت مالی خانواده' },
+  { id: 'pt-05', userId: 'u-mehdi', date: iso(-5, 13, 30), axis: 'admin', points: 120, reason: 'بررسی فیش حقوقی' },
+  { id: 'pt-06', userId: 'u-mehdi', date: iso(-7, 16, 0), axis: 'loyalty', points: 500, reason: 'خرید از فروشگاه بیمه' },
+  { id: 'pt-07', userId: 'u-mehdi', date: iso(-9, 9, 15), axis: 'health', points: 300, reason: 'ویزیت آنلاین پزشک' },
+  { id: 'pt-08', userId: 'u-mehdi', date: iso(-12, 18, 45), axis: 'social', points: 200, reason: 'ثبت تجربه در کانون پیشکسوتان' },
+  { id: 'pt-09', userId: 'u-mehdi', date: iso(-18, 11, 0), axis: 'admin', points: 500, reason: 'تکمیل پروفایل خانوادگی' },
+  { id: 'pt-10', userId: 'u-mehdi', date: iso(-24, 20, 20), axis: 'loyalty', points: -1_200, reason: 'دریافت کارت هدیه ۲۰۰ هزار تومانی' },
+];
+
+export const REWARDS: Reward[] = [
+  { id: 'rw-01', title: 'کارت هدیه ۲۰۰ هزار تومانی', cost: 1_200, stock: 120, category: 'shopping', image: 'gift' },
+  { id: 'rw-02', title: 'ویزیت رایگان پزشک خانواده', cost: 900, stock: 40, category: 'health', image: 'stethoscope' },
+  { id: 'rw-03', title: 'یک شب اقامت در مهمانسرای رامسر', cost: 6_500, stock: 8, category: 'travel', image: 'forest' },
+  { id: 'rw-04', title: 'بلیت دو نفره سینما', cost: 700, stock: 60, category: 'experience', image: 'film' },
+  { id: 'rw-05', title: 'بسته آزمایش چکاپ سالانه', cost: 3_200, stock: 25, category: 'health', image: 'test-tube' },
+  { id: 'rw-06', title: 'کمک به صندوق حمایت کودکان', cost: 500, stock: 999, category: 'charity', image: 'hand-heart' },
+  { id: 'rw-07', title: 'کتاب صوتی و اشتراک مطالعه', cost: 800, stock: 200, category: 'experience', image: 'book-open' },
+  { id: 'rw-08', title: 'سرویس کولر در منزل', cost: 2_400, stock: 18, category: 'experience', image: 'wind' },
+  { id: 'rw-09', title: 'تور یک‌روزه کویر برای دو نفر', cost: 4_200, stock: 12, category: 'travel', image: 'desert' },
+  { id: 'rw-10', title: 'تخفیف ۳۰٪ خرید پوشاک', cost: 300, stock: 500, category: 'shopping', image: 'shirt' },
+];
+
+export const TEAMS: TeamScore[] = [
+  { region: 'مناطق نفت‌خیز جنوب', points: 184_320, members: 4_812 },
+  { region: 'پالایشگاه آبادان', points: 162_740, members: 3_940 },
+  { region: 'ستاد تهران', points: 141_260, members: 2_615 },
+  { region: 'پالایشگاه اصفهان', points: 128_910, members: 2_308 },
+  { region: 'شرکت نفت فلات قاره', points: 96_480, members: 1_764 },
+  { region: 'پتروشیمی بندر امام', points: 88_150, members: 1_502 },
+];
+
+export const TOP_MEMBERS = [
+  { name: 'فاطمه رضایی', points: 28_450 },
+  { name: 'علی کاظمی', points: 26_900 },
+  { name: 'مریم دشتستانی', points: 24_180 },
+  { name: 'حسین بهرامی', points: 22_640 },
+  { name: 'مهدی محققی', points: 12_480 },
+  { name: 'سارا نیک‌پور', points: 11_960 },
+];
